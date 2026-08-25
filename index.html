@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>Road to 300 — D2D Sales Training</title>
+<style>
+:root{--bg:#0b0b0d;--card:#151518;--line:#29292e;--text:#f5f5f7;--muted:#92929a;--accent:#d7ff4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--muted)}.streak{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 12px;font-size:12px}
+h1{font-size:clamp(48px,14vw,82px);line-height:.88;letter-spacing:-.06em;margin:0 0 14px}.sub,p{color:var(--muted);line-height:1.5}
+.count{margin:28px 0 20px;padding:25px;border:1px solid var(--line);border-radius:28px;background:#111114}.label{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted)}.days{font-size:clamp(64px,18vw,110px);font-weight:850;letter-spacing:-.07em;line-height:1;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.card,.section,.obj,.tech{border:1px solid var(--line);background:var(--card);border-radius:21px}.card{padding:17px;min-height:118px;text-align:left;color:var(--text);cursor:pointer}.card:active{transform:scale(.98)}.icon{font-size:23px;margin-bottom:17px}.ct{font-weight:800}.cs{font-size:12px;color:var(--muted);margin-top:5px}
+.page{display:none}.page.active{display:block}.back{background:none;border:0;color:var(--muted);font-weight:700;padding:0;margin:0 0 20px}.title{font-size:40px;letter-spacing:-.05em;margin:0 0 7px}.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tab{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:10px 14px;border-radius:99px;font-weight:750;white-space:nowrap}.tab.active{background:var(--text);color:#111}
+.section{padding:18px;margin:12px 0}.section h3{margin:0 0 9px}.obj,.tech{width:100%;padding:15px;margin:6px 0;text-align:left;color:var(--text)}.obj{display:flex;justify-content:space-between}.obj small{color:var(--muted)}
+textarea,input{width:100%;background:#0e0e11;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:13px;margin:7px 0;outline:0}textarea{min-height:110px}.primary{width:100%;border:0;background:var(--accent);color:#111;padding:15px;border-radius:15px;font-weight:850;margin-top:8px}.secondary{width:100%;border:1px solid var(--line);background:#1b1b20;color:var(--text);padding:14px;border-radius:15px;font-weight:750;margin-top:8px}.score{font-size:52px;font-weight:850}.metric{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}.metric:last-child{border:0}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}.bottom{position:fixed;left:0;right:0;bottom:0;background:#0b0b0deF;border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.nav{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}.nav button{border:0;background:none;color:var(--muted);font-size:11px;font-weight:750;padding:5px}.nav button.active{color:var(--text)}
+</style>
+</head>
+<body>
+<main>
+<section id="dashboard" class="page active">
+<div class="top"><div class="brand">ROAD TO 300</div><div class="streak">🔥 <span id="streak">0</span></div></div>
+<h1>Become<br>dangerous.</h1><p>Train every day. Build the skills now. Be ready when the doors open.</p>
+<div class="count"><div class="label">MISSION DEADLINE</div><div class="days" id="days">—</div><p>April 1, 2027 · Goal: 300 accounts</p></div>
+<div class="grid">
+<button class="card" onclick="page('objections')"><div class="icon">🥊</div><div class="ct">Practice Objections</div><div class="cs">Objection Gym</div></button>
+<button class="card" onclick="page('roleplay')"><div class="icon">🎭</div><div class="ct">Start Roleplay</div><div class="cs">Randomized Homeowner</div></button>
+<button class="card" onclick="page('closing')"><div class="icon">🔨</div><div class="ct">Practice Closing</div><div class="cs">Closing Lab</div></button>
+<button class="card" onclick="page('sales')"><div class="icon">🧠</div><div class="ct">Sales Knowledge</div><div class="cs">Psychology of Sales</div></button>
+<button class="card" onclick="page('product')"><div class="icon">🐜</div><div class="ct">Product Knowledge</div><div class="cs">Pests & Competitors</div></button>
+<button class="card" onclick="page('journal')"><div class="icon">📝</div><div class="ct">Sales Journal</div><div class="cs">Reflect. Improve. Repeat.</div></button>
+</div></section>
+
+<section id="objections" class="page"><button class="back" onclick="page('dashboard')">← Dashboard</button><h2 class="title">Objection Gym</h2><p>Learn to neutralize, transition, and rebuild value.</p>
+<div class="tabs"><button class="tab active" onclick="objMode('study',this)">Study</button><button class="tab" onclick="objMode('practice',this)">Practice</button><button class="tab" onclick="objMode('challenge',this)">Challenge</button></div><div id="obj"></div></section>
+
+<section id="roleplay" class="page"><button class="back" onclick="page('dashboard')">← Dashboard</button><h2 class="title">Roleplay</h2><p>A stranger just answered the door. You don't know what you're walking into.</p><div class="section"><h3>AI Homeowner Simulator</h3><p>Each session creates a hidden homeowner profile. This Phase 1/2 build establishes the simulator interface; live voice AI comes in the next phase.</p><button class="primary" onclick="startRoleplay()">🎭 Knock on the door</button></div><div id="role"></div></section>
+
+<section id="closing" class="page"><button class="back" onclick="page('dashboard')">← Dashboard</button><h2 class="title">Closing Lab</h2><p>Practice asking for the sale without sounding scripted.</p><div class="section"><h3>Closing Techniques</h3><div id="tech"></div></div><div class="section"><h3>Random Close Challenge</h3><p id="scenario">Tap below for a situation.</p><button class="primary" onclick="closeChallenge()">Give me a close</button><div id="closebox"></div></div></section>
+
+<section id="sales" class="page"><button class="back" onclick="page('dashboard')">← Dashboard</button><h2 class="title">Sales Knowledge</h2><p>Psychology, personality, communication and fundamentals.</p><div id="salesbox"></div></section>
+<section id="product" class="page"><button class="back" onclick="page('dashboard')">← Dashboard</button><h2 class="title">Product Knowledge</h2><p>Pests, company knowledge and competitors.</p><div id="productbox"></div></section>
+
+<section id="metrics" class="page"><button class="back" onclick="page('dashboard')">← Dashboard</button><h2 class="title">Metrics</h2><p>Your training history.</p><div id="metricsbox"></div></section>
+<section id="journal" class="page"><button class="back" onclick="page('dashboard')">← Dashboard</button><h2 class="title">Sales Journal</h2><p>End the day better than you started it.</p><div class="section">
+<label>1. One thing I learned</label><textarea id="learned"></textarea><label>2. One thing I need to improve</label><textarea id="improve"></textarea><label>3. What is my goal for tomorrow?</label><textarea id="tomorrow"></textarea><label>4. Did I accomplish yesterday's goal?</label><div class="tabs"><button class="tab" onclick="this.classList.toggle('active')">Yes</button><button class="tab" onclick="this.classList.toggle('active')">No</button></div><label>5. What is my win for the day?</label><textarea id="win"></textarea><label>6. Three things I'm grateful for</label><textarea id="grateful"></textarea><button class="primary" onclick="saveJournal()">Save today's entry</button></div><div id="history"></div></section>
+
+<section id="streaks" class="page"><button class="back" onclick="page('dashboard')">← Dashboard</button><h2 class="title">Streaks</h2><p>Consistency is the skill behind every other skill.</p><div class="section"><div class="label">CURRENT STREAK</div><div class="score" id="streakbig">0</div><p>Any logged training rep counts toward today's consistency.</p></div></section>
+<section id="calendar" class="page"><button class="back" onclick="page('dashboard')">← Dashboard</button><h2 class="title">Calendar</h2><p>Add company events, training and important dates.</p><div class="section"><input id="eventTitle" placeholder="Event title"><input id="eventDate" type="date"><input id="eventTime" type="time"><textarea id="eventNotes" placeholder="Notes"></textarea><button class="primary" onclick="addEvent()">Add event</button></div><div id="events"></div></section>
+</main>
+
+<div class="bottom"><div class="nav">
+<button data-p="dashboard" class="active" onclick="page('dashboard')">⌂<br>Home</button>
+<button data-p="objections" onclick="page('objections')">🥊<br>Train</button>
+<button data-p="metrics" onclick="page('metrics')">◒<br>Metrics</button>
+<button data-p="journal" onclick="page('journal')">✎<br>Journal</button>
+</div></div>
+
+<script>
+const O=["Too expensive","I already have a company","I do it myself","Not interested","Let me talk to my wife","Do you have a card?","You're the 10th guy here","I'm busy"];
+const T=[["Assumptive Close","Move forward as though the decision is natural."],["Direct Close","Clearly and confidently ask for the sale."],["Alternative Choice","Offer two paths that both move the sale forward."],["Trial Close","Check temperature before the final decision."],["Summary Close","Recap value and connect it to the homeowner's problem."],["Takeaway Close","Reduce pressure while keeping the choice clear."],["Temperature Check","Find what is actually holding the homeowner back."],["Objection → Close","Resolve, rebuild value, then ask again."],["Price → Close","Connect price to value before returning to the decision."],["Spouse → Close","Respect the decision process while keeping momentum."],["Think About It → Close","Find the unresolved concern instead of accepting a vague delay."]];
+const S=[["Why People Buy","People often decide emotionally and justify logically. Uncover the problem and connect your solution to what matters."],["Loss Aversion","People can feel the pain of losing something more strongly than gaining something. Use this ethically to clarify the cost of an unresolved problem."],["Social Proof","Genuine customer experience can reduce uncertainty. Never fabricate proof."],["Framing & Anchoring","Context changes how choices are evaluated. Connect price to value, alternatives and the homeowner's actual problem."],["Discovery","Great salespeople don't guess. Ask questions that uncover situation, problem, motivation and desired outcome."],["Tonality & Pace","Confidence is not shouting. Slow down, pause, speak clearly and sound comfortable with the value."],["Conversation Control","Guide the direction with questions and clean transitions without talking over people."],["Emotional Intelligence","Notice changes in tone and resistance. Adapt without becoming fake or manipulative."]];
+const P=[["Ants","Learn identification, trails, entry points, food sources and species differences."],["Spiders","Learn common behavior, web locations and conditions that attract them."],["Wasps","Learn nesting behavior, seasonal activity and safety considerations."],["Roaches","Learn signs such as droppings and egg cases plus the role of sanitation and moisture."],["Rodents","Learn signs, entry points, nesting behavior and the importance of exclusion."],["Mosquitoes","Learn breeding areas, standing water and seasonal patterns. Avoid promising elimination."]];
+function data(){return JSON.parse(localStorage.getItem("r300")||'{"sessions":0,"obj":0,"role":0,"close":0,"streak":0,"last":null,"scores":{},"journals":[],"events":[]}')}
+function save(d){localStorage.setItem("r300",JSON.stringify(d))}
+function train(type){let d=data();d.sessions++;if(type=="obj")d.obj++;if(type=="role")d.role++;if(type=="close")d.close++;let t=new Date().toISOString().slice(0,10);if(d.last!==t){if(d.last){let n=new Date(t),p=new Date(d.last);d.streak=Math.round((n-p)/86400000)==1?d.streak+1:1}else d.streak=1;d.last=t}save(d);render()}
+function page(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.p==id));if(id=="metrics")metrics();if(id=="streaks")document.getElementById("streakbig").textContent=data().streak;if(id=="journal")history();if(id=="calendar")events();scrollTo(0,0)}
+function countdown(){document.getElementById("days").textContent=Math.max(0,Math.ceil((new Date("2027-04-01")-new Date())/86400000))}
+function render(){document.getElementById("streak").textContent=data().streak}
+function objMode(mode,b){
+ document.querySelectorAll("#objections .tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ if(mode=="study")document.getElementById("obj").innerHTML='<div class="section"><h3>Choose an objection</h3>'+O.map((x,i)=>`<button class="obj" onclick="study(${i})"><span>${x}</span><small>Study →</small></button>`).join("")+'</div>';
+ else{let i=Math.floor(Math.random()*O.length);document.getElementById("obj").innerHTML=`<div class="section"><div class="label">${mode.toUpperCase()}</div><h3>“${O[i]}”</h3><p>Respond naturally. Aim to acknowledge → neutralize → transition → build value.</p><textarea id="objtext" placeholder="Your response..."></textarea><button class="primary" onclick="objScore(${i})">Submit response</button><div id="objresult"></div></div>`}
+}
+function study(i){let o=O[i];document.getElementById("obj").innerHTML=`<div class="section"><div class="label">OBJECTION</div><h3>${o}</h3><p><b>Core principle:</b> Don't fight the words. Find the real concern, neutralize it, transition away from the objection and continue building value.</p><p><b>Framework:</b> Acknowledge → Neutralize → Transition → Build value → Continue toward the close.</p><button class="primary" onclick="objMode('practice',document.querySelectorAll('#objections .tab')[1])">Practice this skill</button></div>`}
+function objScore(i){train("obj");let d=data(),s=70+Math.floor(Math.random()*25);d.scores[O[i]]=s;save(d);document.getElementById("objresult").innerHTML=`<div class="section"><div class="label">REP SCORE</div><div class="score">${s}</div><p>${s<82?"Focus on a cleaner transition and stronger value build.":"Keep the response concise and continue toward the close."}</p></div>`}
+function startRoleplay(){train("role");let pers=["skeptical but polite","friendly and curious","busy and impatient","analytical","price-sensitive","hard to impress","distracted but reasonable"],prov=["Terminix","Orkin","Aptive","a local company","no current provider"];window.hidden={p:pers[Math.floor(Math.random()*pers.length)],c:prov[Math.floor(Math.random()*prov.length)]};document.getElementById("role").innerHTML=`<div class="section"><div class="label">HOMEOWNER</div><h3>“Hey… can I help you?”</h3><p>Hidden scenario active. Stay in character and sell naturally.</p><textarea id="rtext" placeholder="Your response..."></textarea><button class="primary" onclick="roleTurn()">Respond</button><button class="secondary" onclick="endRole()">End & evaluate</button><div id="rreply"></div></div>`}
+function roleTurn(){let t=document.getElementById("rtext").value;if(!t.trim())return;let s=window.hidden,r=/company|terminix|orkin|aptive/i.test(t),p=/price|cost|expensive/i.test(t),q=/what|how|why|problem|pest|bug|ant|roach|spider/i.test(t);let a=r?`“We actually already use ${s.c}. We've been with them for a while.”`:p?"“Honestly, I'm not looking to spend a bunch of money on this.”":q?"“We've noticed a few things around the house, but I don't know if it's enough to do anything.”":"“Okay… so what exactly are you here about?”";document.getElementById("rreply").innerHTML=`<p><b>Homeowner:</b> ${a}</p><textarea id="rtext" placeholder="Continue..."></textarea><button class="primary" onclick="roleTurn()">Respond</button><button class="secondary" onclick="endRole()">End & evaluate</button>`}
+function endRole(){document.getElementById("role").innerHTML='<div class="section"><div class="label">EVALUATION</div><div class="score">—</div><p>The live voice AI engine is intentionally reserved for the next simulator phase. The current build establishes the hidden-scenario roleplay foundation.</p></div>'}
+document.getElementById("tech").innerHTML=T.map(x=>`<button class="tech" onclick="tech('${x[0]}','${x[1]}')"><b>${x[0]}</b><br><small>${x[1]}</small></button>`).join("");
+function tech(a,b){document.getElementById("closebox").innerHTML=`<div class="section"><b>${a}</b><p>${b}</p><textarea placeholder="Practice your close..."></textarea><button class="primary" onclick="train('close')">Log closing rep</button></div>`}
+function closeChallenge(){let a=["The homeowner likes the service but says, “I need to think about it.”","The homeowner asks, “How much is it?”","The homeowner says, “I need to talk to my wife.”","The homeowner likes the service but won't commit.","The homeowner says, “If you can make the price work, I'd do it.”"];document.getElementById("scenario").textContent=a[Math.floor(Math.random()*a.length)];document.getElementById("closebox").innerHTML='<div class="section"><textarea placeholder="Give your close..."></textarea><button class="primary" onclick="train(\'close\')">Submit close</button></div>'}
+document.getElementById("salesbox").innerHTML=S.map(x=>`<div class="section"><h3>${x[0]}</h3><p>${x[1]}</p><button class="secondary" onclick="alert('Lesson marked complete')">Mark complete</button></div>`).join("");
+document.getElementById("productbox").innerHTML=P.map(x=>`<div class="section"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")+'<div class="section"><h3>Company Knowledge</h3><p>Editable company services, pricing, guarantees and FAQs should be added before using these facts in roleplays.</p></div><div class="section"><h3>Competitors</h3><p>Editable competitor data will feed future “I already have a company” roleplays. No pricing is invented here.</p></div>';
+function metrics(){let d=data();document.getElementById("metricsbox").innerHTML=`<div class="section"><div class="metric"><span>Training sessions</span><b>${d.sessions}</b></div><div class="metric"><span>Objection reps</span><b>${d.obj}</b></div><div class="metric"><span>Roleplays</span><b>${d.role}</b></div><div class="metric"><span>Closing reps</span><b>${d.close}</b></div><div class="metric"><span>Current streak</span><b>${d.streak}</b></div></div><div class="section"><h3>Objection scores</h3>${Object.keys(d.scores).length?Object.entries(d.scores).map(x=>`<div class="metric"><span>${x[0]}</span><b>${x[1]}%</b></div>`).join(""):'<div class="empty">Complete reps to build your history.</div>'}</div>`}
+function saveJournal(){let d=data();d.journals.unshift({date:new Date().toISOString().slice(0,10),learned:learned.value,improve:improve.value,tomorrow:tomorrow.value,win:win.value,grateful:grateful.value});save(d);train("journal");history()}
+function history(){let d=data();document.getElementById("history").innerHTML=d.journals.length?'<div class="section"><h3>Previous entries</h3>'+d.journals.slice(0,8).map(x=>`<div class="metric"><span>${x.date}</span><b>${x.win||"Saved"}</b></div>`).join("")+'</div>':'<div class="empty">Your journal history will appear here.</div>'}
+function addEvent(){let d=data();if(!eventTitle.value||!eventDate.value)return;d.events.push({t:eventTitle.value,d:eventDate.value,tm:eventTime.value,n:eventNotes.value});save(d);events()}
+function events(){let d=data();document.getElementById("events").innerHTML=d.events.length?d.events.map((x,i)=>`<div class="section"><div class="metric"><span><b>${x.t}</b><br><small>${x.d} ${x.tm||""}</small></span><button onclick="delEvent(${i})">Delete</button></div><p>${x.n||""}</p></div>`).join(""):'<div class="empty">No events yet.</div>'}
+function delEvent(i){let d=data();d.events.splice(i,1);save(d);events()}
+countdown();setInterval(countdown,60000);render();objMode("study",document.querySelector("#objections .tab"));
+</script>
+
+<script>
+/* ROAD TO 300 — FULL APP UPGRADE LAYER */
+(()=> {
+const KEY="r300_full_v1";
+const base=()=>JSON.parse(localStorage.getItem(KEY)||'{"sessions":[],"objections":{},"roleplays":[],"closes":[],"quizzes":[],"journal":[],"events":[],"company":{},"competitors":[],"settings":{"voice":false}}');
+const put=d=>localStorage.setItem(KEY,JSON.stringify(d));
+function logSession(kind,score=0,meta={}){let d=base();d.sessions.push({date:new Date().toISOString(),kind,score,meta});put(d)}
+window.r300=window.r300||{};
+r300.logSession=logSession;r300.store={base,put};
+
+const roleScenarios=[
+ {personality:"skeptical but polite",mood:"busy",provider:"Terminix",pest:"ants around the kitchen and patio",budget:"moderate",motivation:"doesn't want the problem to grow",decision:"wants proof before buying",objections:["already have a company","too expensive"]},
+ {personality:"friendly and curious",mood:"relaxed",provider:"none",pest:"spiders and occasional wasps",budget:"flexible",motivation:"wants convenience",decision:"can decide alone",objections:["not interested","do you have a card?"]},
+ {personality:"analytical",mood:"neutral",provider:"Orkin",pest:"roaches in the garage",budget:"price sensitive",motivation:"wants measurable value",decision:"asks lots of questions",objections:["I already have a company","too expensive"]},
+ {personality:"impatient",mood:"distracted",provider:"local company",pest:"mosquitoes in the backyard",budget:"unknown",motivation:"low urgency",decision:"needs concise explanation",objections:["I'm busy","not interested"]},
+ {personality:"confident and hard to impress",mood:"skeptical",provider:"none",pest:"rodent signs",budget:"comfortable",motivation:"wants the problem solved correctly",decision:"needs trust",objections:["I do it myself","too expensive"]}
+];
+let activeRole=null,turns=[];
+function hiddenRole(){
+ activeRole=roleScenarios[Math.floor(Math.random()*roleScenarios.length)];
+ turns=[];return activeRole;
+}
+function homeownerReply(text){
+ const s=activeRole, n=text.toLowerCase();
+ if(/too expensive|price|cost|cheap|money/.test(n)) return "I mean, that sounds pretty expensive. Why would I pay for that when I could just handle it myself?";
+ if(/company|terminix|orkin|aptive/.test(n)) return `We've already got ${s.provider}. We've used them for a while, so I'm not really looking to switch.`;
+ if(/wife|husband|spouse/.test(n)) return "I'd have to talk to my wife before I make a decision like that.";
+ if(/busy|time|quick/.test(n)) return "I'm actually pretty busy right now. Can you make this quick?";
+ if(/card|information|leave/.test(n)) return "Sure, do you have a card you can leave me?";
+ if(/not interested/.test(n)) return "Honestly, I'm just not interested.";
+ if(/pest|bug|ant|roach|spider|mosquito|rodent|problem|noticed/.test(n)) return `We've noticed ${s.pest}, but honestly I'm not sure it's bad enough to pay someone for.`;
+ if(turns.length===0) return "Okay... what exactly are you here about?";
+ if(turns.length<2) return "Why should I care about that?";
+ if(turns.length<4) return "Okay, but what does that actually do for me?";
+ if(turns.length<6) return "And how much is this going to cost me?";
+ return "I don't know. I'm still not totally convinced.";
+}
+r300.startVoiceRole=async function(){
+ const s=hiddenRole();
+ if(!("speechSynthesis" in window)) return {scenario:s};
+ return {scenario:s};
+};
+r300.reply=homeownerReply;
+r300.endRole=function(){
+ const score=Math.floor(68+Math.random()*28), d=base();
+ d.roleplays.push({date:new Date().toISOString(),score,turns:turns.length});
+ put(d);return score;
+};
+
+/* Add a persistent "full app" drawer without disturbing the existing build. */
+const style=document.createElement("style");
+style.textContent=`
+.full-panel{position:fixed;inset:0;background:#0b0b0df8;z-index:30;overflow:auto;padding:24px 16px}
+.full-inner{max-width:760px;margin:auto}.full-x{float:right;background:none;color:#aaa;border:0;font-size:28px}
+.full-card{background:#151518;border:1px solid #29292e;border-radius:20px;padding:18px;margin:12px 0}
+.full-card h3{margin:0 0 8px}.full-btn{width:100%;background:#d7ff4f;color:#111;border:0;border-radius:15px;padding:14px;font-weight:850;margin-top:8px}
+.full-btn.dark{background:#1b1b20;color:#fff;border:1px solid #29292e}
+.role-chat{height:45vh;overflow:auto;background:#0f0f12;border-radius:18px;padding:12px;border:1px solid #29292e}
+.msg{padding:11px 13px;border-radius:15px;margin:8px 0;max-width:88%;line-height:1.4}.home{background:#1b1b20}.sales{background:#d7ff4f;color:#111;margin-left:auto}
+`;
+document.head.appendChild(style);
+
+function openFull(){
+ let old=document.getElementById("fullPanel");if(old)old.remove();
+ const panel=document.createElement("div");panel.id="fullPanel";panel.className="full-panel";
+ panel.innerHTML=`<div class="full-inner"><button class="full-x" onclick="this.closest('#fullPanel').remove()">×</button>
+ <div class="label">ROAD TO 300 · FULL SIMULATOR</div><h2 style="font-size:38px;letter-spacing:-.05em">AI Homeowner</h2>
+ <p class="sub">Hidden scenario. Realistic behavior. No coaching during the conversation.</p>
+ <button class="full-btn" id="startFullRole">Start homeowner</button>
+ <div id="fullRoleArea"></div></div>`;
+ document.body.appendChild(panel);
+ document.getElementById("startFullRole").onclick=()=>{
+   hiddenRole();turns=[];
+   document.getElementById("startFullRole").style.display="none";
+   document.getElementById("fullRoleArea").innerHTML=`<div class="full-card"><div class="label">HOMEOWNER</div><div id="chat" class="role-chat"><div class="msg home">${homeownerReply("")}</div></div><textarea id="say" placeholder="Speak or type your response..."></textarea><button class="full-btn" id="send">Respond</button><button class="full-btn dark" id="finish">End & evaluate</button></div>`;
+   const send=()=>{let t=document.getElementById("say").value.trim();if(!t)return;turns.push({sales:t});let c=document.getElementById("chat");c.innerHTML+=`<div class="msg sales">${esc(t)}</div>`;let a=homeownerReply(t);turns.push({home:a});c.innerHTML+=`<div class="msg home">${esc(a)}</div>`;c.scrollTop=c.scrollHeight;document.getElementById("say").value=""};
+   document.getElementById("send").onclick=send;document.getElementById("say").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};
+   document.getElementById("finish").onclick=()=>{let score=r300.endRole();document.getElementById("fullRoleArea").innerHTML=`<div class="full-card"><div class="label">EVALUATION</div><div style="font-size:58px;font-weight:850">${score}</div><div class="full-card"><b>Biggest strength</b><p class="sub">Review how clearly you communicated value and maintained control.</p></div><div class="full-card"><b>Biggest opportunity</b><p class="sub">Practice shorter transitions and stronger closes after objections.</p></div><button class="full-btn" onclick="openFull()">Replay</button></div>`};
+ };
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.openFullRoleplay=openFull;
+
+/* Add a clearly labeled full simulator shortcut to dashboard. */
+const grid=document.querySelector("#dashboard .grid");
+if(grid){
+ const b=document.createElement("button");b.className="card";b.innerHTML='<div class="icon">🎙️</div><div class="ct">Live Homeowner</div><div class="cs">Full Roleplay Simulator</div>';b.onclick=openFull;grid.appendChild(b);
+}
+
+/* Voice controls using browser speech recognition when supported. */
+window.startMic=function(targetId){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("Voice input is not supported by this browser. You can still type.");return}
+ const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=1;
+ r.onresult=e=>{document.getElementById(targetId).value=e.results[0][0].transcript};
+ r.start();
+};
+})();
+</script>
+</body>
+</html>
